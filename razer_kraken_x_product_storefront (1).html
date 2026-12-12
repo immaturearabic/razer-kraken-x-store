@@ -1,0 +1,196 @@
+<!-- ... existing code ... -->
+              <!-- Rating & Price -->
+              <div class="flex flex-wrap items-center gap-4 mt-5">
+                <div class="flex items-baseline gap-2.5">
+                  <span id="product-price" class="text-3xl font-extrabold text-white">฿1,430</span>
+                  <span class="text-sm font-semibold text-gray-400">1,430 THB</span>
+                  <span class="text-base text-gray-500 line-through">฿1,990</span>
+                  <span class="text-xs font-bold bg-razer-green/15 text-razer-green px-2 py-0.5 rounded-md">SAVE 28%</span>
+                </div>
+                <a href="#review" class="flex items-center gap-1.5 text-sm text-gray-300 hover:text-razer-green transition">
+                  <span class="text-yellow-400">★★★★★</span>
+                  <span class="font-semibold text-white">4.7</span>
+                  <span class="text-gray-400">(1,284 reviews)</span>
+                </a>
+              </div>
+<!-- ... existing code ... -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" data-edition="3.5mm Analog + PC Splitter" data-price="1430" class="edition-btn border-2 border-razer-green bg-razer-card text-left rounded-xl p-3 transition">
+                  <div class="text-sm font-bold text-white">Standard 3.5mm</div>
+                  <div class="text-xs text-gray-400 mt-0.5">PC, Mac, PS5, Xbox, Switch — ฿1,430</div>
+                </button>
+                <button type="button" data-edition="USB 7.1 Digital Edition" data-price="1430" class="edition-btn border border-razer-border bg-razer-surface hover:border-gray-500 text-left rounded-xl p-3 transition">
+                  <div class="text-sm font-bold text-white">USB 7.1 Digital</div>
+                  <div class="text-xs text-gray-400 mt-0.5">Built-in Green Earcup Glow — ฿1,430</div>
+                </button>
+              </div>
+<!-- ... existing code ... -->
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-razer-green/20 text-razer-green flex items-center justify-center font-bold shrink-0">✓</span>
+              <span><strong class="text-white">Unbeatable value at ฿1,430:</strong> Delivers punchy 40mm drivers and 7.1 surround sound at a budget-friendly 1,430 Baht price.</span>
+            </li>
+<!-- ... existing code ... -->
+            <div>
+              <div class="text-yellow-400 text-sm mb-3">★★★★☆</div>
+              <h3 class="font-bold text-white">Great Everyday Value</h3>
+              <p class="text-sm text-gray-400 mt-2">
+                "Plastic build feels light, which is a huge plus for comfort. Sound quality punches way above its ฿1,430 (1,430 Baht) price tag."
+              </p>
+            </div>
+<!-- ... existing code ... -->
+          <span class="text-xs font-bold uppercase tracking-widest text-razer-green">06 / How to Buy</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Ready to Upgrade Your Audio?</h2>
+          <p class="text-gray-400 mt-3 max-w-xl mx-auto">
+            Order now for <strong class="text-white">฿1,430 (1,430 THB)</strong> with free nationwide delivery across Thailand. Pay easily via PromptPay, Credit Card, or Cash on Delivery.
+          </p>
+
+          <div class="inline-flex items-center gap-2 mt-5 px-4 py-1.5 rounded-full bg-razer-green/10 border border-razer-green/30 text-xs font-semibold text-razer-green">
+            <span class="w-2 h-2 rounded-full bg-razer-green animate-pulse"></span>
+            <span>In Stock — Ships from Bangkok within 24 Hours</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+            <button type="button" id="cta-add-cart" class="bg-razer-card hover:bg-razer-border border border-razer-green/50 text-white font-bold px-7 py-3.5 rounded-xl transition">
+              Add to Cart — ฿1,430
+            </button>
+            <button type="button" id="cta-buy-now" class="bg-razer-green hover:bg-razer-greenHover text-black font-extrabold px-8 py-3.5 rounded-xl transition shadow-lg shadow-razer-green/20">
+              Checkout Now — ฿1,430
+            </button>
+          </div>
+<!-- ... existing code ... -->
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-razer-green">07 / Contact</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Get in Touch</h2>
+          <p class="text-gray-400 mt-2">Have questions about compatibility, shipping in Thailand, or bulk pricing? Drop us a message.</p>
+          <div class="flex flex-wrap justify-center gap-4 mt-4 text-xs text-gray-300">
+            <span class="bg-razer-card border border-razer-border px-3.5 py-1.5 rounded-full">📍 Bangkok, Thailand</span>
+            <span class="bg-razer-card border border-razer-border px-3.5 py-1.5 rounded-full">💬 Line ID: @razerkrakenx-th</span>
+            <span class="bg-razer-card border border-razer-border px-3.5 py-1.5 rounded-full">✉️ support@krakenx-store.th</span>
+          </div>
+        </div>
+<!-- ... existing code ... -->
+    <div class="p-5 border-t border-razer-border bg-razer-card space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-gray-400">Subtotal (THB)</span>
+        <span id="cart-subtotal" class="text-xl font-extrabold text-white">฿0</span>
+      </div>
+      <button id="checkout-btn" class="w-full bg-razer-green hover:bg-razer-greenHover text-black font-extrabold py-3.5 rounded-xl transition disabled:opacity-40 disabled:cursor-not-allowed">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CHECKOUT MODAL                                                        -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-razer-surface border border-razer-border rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+      <button id="close-checkout-btn" class="absolute top-5 right-5 text-gray-400 hover:text-white">✕</button>
+      <h3 class="text-2xl font-extrabold text-white">Express Checkout</h3>
+      <p class="text-xs text-gray-400 mt-1">Select your preferred payment method in Thailand.</p>
+
+      <form id="checkout-form" class="mt-5 space-y-3.5">
+        <input type="text" required placeholder="Full Name" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none" />
+        <input type="email" required placeholder="Email for Order Receipt" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none" />
+        <input type="text" required placeholder="Shipping Address (Thailand)" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none" />
+
+        <!-- Payment Method Selection -->
+        <div class="space-y-2 pt-1">
+          <label class="block text-xs font-semibold text-gray-300">Payment Method</label>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <label class="cursor-pointer">
+              <input type="radio" name="payment" value="PromptPay QR" checked class="peer hidden" />
+              <div class="peer-checked:border-razer-green peer-checked:bg-razer-green/10 peer-checked:text-white border border-razer-border bg-razer-dark text-gray-400 rounded-xl py-2.5 px-2 text-center font-semibold transition">
+                PromptPay
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="payment" value="Credit Card" class="peer hidden" />
+              <div class="peer-checked:border-razer-green peer-checked:bg-razer-green/10 peer-checked:text-white border border-razer-border bg-razer-dark text-gray-400 rounded-xl py-2.5 px-2 text-center font-semibold transition">
+                Credit Card
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="payment" value="Cash on Delivery" class="peer hidden" />
+              <div class="peer-checked:border-razer-green peer-checked:bg-razer-green/10 peer-checked:text-white border border-razer-border bg-razer-dark text-gray-400 rounded-xl py-2.5 px-2 text-center font-semibold transition">
+                COD
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-razer-card border border-razer-border rounded-xl px-4 py-3 text-sm">
+          <span class="text-gray-400">Total Due (THB)</span>
+          <span id="checkout-total" class="font-extrabold text-razer-green">฿0</span>
+        </div>
+        <button type="submit" class="w-full bg-razer-green hover:bg-razer-greenHover text-black font-extrabold py-3.5 rounded-xl transition">
+          Confirm Order
+        </button>
+      </form>
+    </div>
+  </div>
+<!-- ... existing code ... -->
+    const state = {
+      title: 'Razer Kraken X',
+      color: 'Classic Black',
+      edition: '3.5mm Analog + PC Splitter',
+      price: 1430,
+      qty: 1,
+      cart: []
+    };
+
+    // Format Thai Baht helper
+    function formatTHB(amount) {
+      return `฿${Number(amount).toLocaleString('en-US')}`;
+    }
+<!-- ... existing code ... -->
+        state.edition = btn.dataset.edition;
+        state.price = parseFloat(btn.dataset.price);
+        document.getElementById('selected-edition-label').textContent = state.edition;
+        document.getElementById('product-price').textContent = formatTHB(state.price);
+        document.getElementById('cta-add-cart').textContent = `Add to Cart — ${formatTHB(state.price)}`;
+        document.getElementById('cta-buy-now').textContent = `Checkout Now — ${formatTHB(state.price)}`;
+      });
+    });
+<!-- ... existing code ... -->
+      badge.textContent = totalItems;
+      subtotalEl.textContent = `${formatTHB(subtotal)} (${subtotal.toLocaleString('en-US')} THB)`;
+      document.getElementById('checkout-total').textContent = `${formatTHB(subtotal)} (${subtotal.toLocaleString('en-US')} THB)`;
+      checkoutBtn.disabled = state.cart.length === 0;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="text-center text-gray-500 py-12 text-sm">Your cart is empty.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="bg-razer-card border border-razer-border rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-white text-sm">${item.title}</div>
+            <div class="text-xs text-gray-400 mt-0.5">${item.color} • ${item.edition}</div>
+            <div class="text-razer-green font-bold text-sm mt-1">${formatTHB(item.price * item.qty)}</div>
+          </div>
+          <div class="flex items-center gap-2 bg-razer-dark border border-razer-border rounded-xl px-2 py-1">
+            <button onclick="updateCartQty(${idx}, -1)" class="px-1.5 text-gray-300 hover:text-white font-bold">−</button>
+            <span class="text-xs font-bold text-white">${item.qty}</span>
+            <button onclick="updateCartQty(${idx}, 1)" class="px-1.5 text-gray-300 hover:text-white font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    document.getElementById('add-to-cart-btn').addEventListener('click', () => addToCart(true));
+    document.getElementById('cta-add-cart').addEventListener('click', () => addToCart(true));
+    document.getElementById('buy-now-btn').addEventListener('click', () => {
+      addToCart(false);
+      openCheckoutModal();
+    });
+    document.getElementById('cta-buy-now').addEventListener('click', () => {
+      addToCart(false);
+      openCheckoutModal();
+    });
+<!-- ... existing code ... -->
