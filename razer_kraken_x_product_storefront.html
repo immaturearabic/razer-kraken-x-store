@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Razer Kraken X — Ultra-Light 7.1 Gaming Headset</title>
+
+  <!-- Tailwind CSS via CDN (No build tools required for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    // Tailwind Configuration for Razer-inspired dark & acid-green palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            razer: {
+              green: '#44D62C',
+              greenHover: '#39b824',
+              dark: '#0A0A0C',
+              surface: '#121317',
+              card: '#181A20',
+              border: '#262932',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle custom scrollbar & glow accents */
+    body {
+      background-color: #0A0A0C;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+    }
+    .razer-glow {
+      box-shadow: 0 0 40px -10px rgba(68, 214, 44, 0.25);
+    }
+    .razer-text-glow {
+      text-shadow: 0 0 24px rgba(68, 214, 44, 0.45);
+    }
+    /* Accordion transition */
+    .accordion-content {
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-razer-green selection:text-black overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- SELLER SETUP BAR (Toggleable helper for testing local images)         -->
+  <!-- ===================================================================== -->
+  <div id="seller-bar" class="bg-razer-surface border-b border-razer-border text-xs text-gray-300 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-razer-green animate-pulse"></span>
+        <span>
+          <strong class="text-white">GitHub Pages Ready:</strong> Upload <code class="bg-black/60 px-1.5 py-0.5 rounded text-razer-green">index.html</code> &amp; <code class="bg-black/60 px-1.5 py-0.5 rounded text-razer-green">sg-11134201-7rau2-mb261hh1v5nmc5.webp</code> to your repo.
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="cursor-pointer inline-flex items-center gap-1.5 bg-razer-card hover:bg-razer-border border border-razer-border text-white px-3 py-1 rounded-lg transition">
+          <svg class="w-3.5 h-3.5 text-razer-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Preview Local Image</span>
+          <input type="file" id="local-image-input" accept="image/*" class="hidden" />
+        </label>
+        <button id="close-seller-bar" class="text-gray-400 hover:text-white px-2 py-1 rounded-lg transition" aria-label="Hide setup bar">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION BAR (Smooth-scroll to all 7 workshop sections)      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-razer-dark/85 backdrop-blur-md border-b border-razer-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#image" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-razer-green/10 border border-razer-green/40 flex items-center justify-center group-hover:bg-razer-green/20 transition">
+          <svg class="w-5 h-5 text-razer-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3a9 9 0 00-9 9v5a3 3 0 003 3h1a2 2 0 002-2v-4a2 2 0 00-2-2H5a7 7 0 0114 0h-2a2 2 0 00-2 2v4a2 2 0 002 2h1a3 3 0 003-3v-5a9 9 0 00-9-9z"/>
+          </svg>
+        </div>
+        <span class="font-extrabold tracking-tight text-lg text-white">RAZER <span class="text-razer-green font-semibold">KRAKEN X</span></span>
+      </a>
+
+      <!-- Desktop Smooth-Scroll Links (Workshop 7-Section Structure) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#image" class="hover:text-razer-green transition">Image</a>
+        <a href="#details" class="hover:text-razer-green transition">Details</a>
+        <a href="#pros" class="hover:text-razer-green transition">Pros</a>
+        <a href="#cons" class="hover:text-razer-green transition">Cons</a>
+        <a href="#review" class="hover:text-razer-green transition">Review</a>
+        <a href="#buy" class="hover:text-razer-green transition">Buy</a>
+        <a href="#contact" class="hover:text-razer-green transition">Contact</a>
+      </nav>
+
+      <!-- Cart Button & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="open-cart-btn" class="relative inline-flex items-center gap-2 bg-razer-card hover:bg-razer-border border border-razer-border px-3.5 py-2 rounded-xl text-sm font-semibold text-white transition">
+          <svg class="w-4 h-4 text-razer-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-razer-green text-black rounded-full">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-razer-card border border-razer-border text-gray-300 hover:text-white" aria-label="Toggle menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden md:hidden bg-razer-surface border-t border-razer-border px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#image" class="mobile-nav-link block py-1.5 text-gray-300 hover:text-razer-green">1. Product Image</a>
+      <a href="#details" class="mobile-nav-link block py-1.5 text-gray-300 hover:text-razer-green">2. Details</a>
+      <a href="#pros" class="mobile-nav-link block py-1.5 text-gray-300 hover:text-razer-green">3. Pros</a>
+      <a href="#cons" class="mobile-nav-link block py-1.5 text-gray-300 hover:text-razer-green">4. Cons</a>
+      <a href="#review" class="mobile-nav-link block py-1.5 text-gray-300 hover:text-razer-green">5. Review</a>
+      <a href="#buy" class="mobile-nav-link block py-1.5 text-gray-300 hover:text-razer-green">6. How to Buy</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-gray-300 hover:text-razer-green">7. Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: PRODUCT IMAGE & STOREFRONT HERO                            -->
+    <!-- ===================================================================== -->
+    <section id="image" class="scroll-mt-20 pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left: Product Image Gallery -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="relative rounded-3xl bg-razer-card border border-razer-border overflow-hidden razer-glow aspect-square flex items-center justify-center p-4">
+              <!-- Primary Image (loads user's exact filename on GitHub Pages) -->
+              <img
+                id="main-product-img"
+                src="sg-11134201-7rau2-mb261hh1v5nmc5.webp"
+                alt="Razer Kraken X Gaming Headset"
+                class="w-full h-full object-contain rounded-2xl transition duration-500"
+                onerror="handleImageFallback(this)"
+              />
+
+              <!-- Graceful Inline SVG Fallback (shown only if local image isn't uploaded yet) -->
+              <div id="svg-fallback" class="hidden w-full h-full flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-razer-surface to-black rounded-2xl">
+                <svg class="w-48 h-48 text-razer-green mb-4 drop-shadow-[0_0_20px_rgba(68,214,44,0.35)]" viewBox="0 0 200 200" fill="none">
+                  <path d="M40 110C40 65 65 35 100 35C135 35 160 65 160 110" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+                  <rect x="26" y="102" width="28" height="56" rx="14" fill="#181A20" stroke="currentColor" stroke-width="5"/>
+                  <rect x="146" y="102" width="28" height="56" rx="14" fill="#181A20" stroke="currentColor" stroke-width="5"/>
+                  <path d="M158 148C158 168 135 172 118 172" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="114" cy="172" r="5" fill="currentColor"/>
+                </svg>
+                <p class="text-sm font-semibold text-white">Razer Kraken X — Classic Black</p>
+                <p class="text-xs text-gray-400 mt-1 max-w-xs">Place <code class="text-razer-green">sg-11134201-7rau2-mb261hh1v5nmc5.webp</code> in the same folder or click "Preview Local Image" above.</p>
+              </div>
+
+              <!-- Floating Badge -->
+              <span class="absolute top-5 left-5 bg-razer-green text-black text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                Ultra-Light 250g
+              </span>
+            </div>
+
+            <!-- Feature Icons Strip (Matching the product poster highlights) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-razer-card border border-razer-border rounded-2xl p-3.5 text-center">
+                <div class="text-razer-green font-bold text-sm">7.1 Surround</div>
+                <div class="text-xs text-gray-400 mt-0.5">Positional Audio</div>
+              </div>
+              <div class="bg-razer-card border border-razer-border rounded-2xl p-3.5 text-center">
+                <div class="text-razer-green font-bold text-sm">250g Feather</div>
+                <div class="text-xs text-gray-400 mt-0.5">All-Day Comfort</div>
+              </div>
+              <div class="bg-razer-card border border-razer-border rounded-2xl p-3.5 text-center">
+                <div class="text-razer-green font-bold text-sm">Cardioid Mic</div>
+                <div class="text-xs text-gray-400 mt-0.5">Bendable Boom</div>
+              </div>
+              <div class="bg-razer-card border border-razer-border rounded-2xl p-3.5 text-center">
+                <div class="text-razer-green font-bold text-sm">40mm Drivers</div>
+                <div class="text-xs text-gray-400 mt-0.5">Custom-Tuned</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Storefront Configurator -->
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-razer-green mb-2">
+                <span>Razer Audio Series</span>
+                <span>•</span>
+                <span>In Stock</span>
+              </div>
+              <h1 id="product-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                Razer Kraken X
+              </h1>
+              <p class="text-gray-400 mt-2 text-base sm:text-lg">
+                Ultra-lightweight 250g gaming headset with crystal-clear 7.1 surround sound, plush memory foam cushions, and a bendable cardioid microphone.
+              </p>
+
+              <!-- Rating & Price -->
+              <div class="flex flex-wrap items-center gap-4 mt-5">
+                <div class="flex items-baseline gap-2.5">
+                  <span id="product-price" class="text-3xl font-extrabold text-white">$49.99</span>
+                  <span class="text-base text-gray-500 line-through">$69.99</span>
+                  <span class="text-xs font-bold bg-razer-green/15 text-razer-green px-2 py-0.5 rounded-md">SAVE 28%</span>
+                </div>
+                <a href="#review" class="flex items-center gap-1.5 text-sm text-gray-300 hover:text-razer-green transition">
+                  <span class="text-yellow-400">★★★★★</span>
+                  <span class="font-semibold text-white">4.7</span>
+                  <span class="text-gray-400">(1,284 reviews)</span>
+                </a>
+              </div>
+            </div>
+
+            <hr class="border-razer-border" />
+
+            <!-- Color / Edition Selector -->
+            <div class="space-y-2.5">
+              <div class="flex justify-between text-sm">
+                <span class="font-semibold text-gray-200">Color Edition</span>
+                <span id="selected-color-label" class="text-razer-green font-medium">Classic Black</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <button type="button" data-color="Classic Black" class="color-btn border-2 border-razer-green bg-razer-card text-white rounded-xl py-2.5 px-3 text-sm font-medium flex items-center justify-center gap-2 transition">
+                  <span class="w-3.5 h-3.5 rounded-full bg-zinc-900 border border-gray-500"></span>
+                  Black
+                </button>
+                <button type="button" data-color="Mercury White" class="color-btn border border-razer-border bg-razer-surface text-gray-300 hover:border-gray-500 rounded-xl py-2.5 px-3 text-sm font-medium flex items-center justify-center gap-2 transition">
+                  <span class="w-3.5 h-3.5 rounded-full bg-gray-200 border border-gray-400"></span>
+                  Mercury
+                </button>
+                <button type="button" data-color="Console Blue" class="color-btn border border-razer-border bg-razer-surface text-gray-300 hover:border-gray-500 rounded-xl py-2.5 px-3 text-sm font-medium flex items-center justify-center gap-2 transition">
+                  <span class="w-3.5 h-3.5 rounded-full bg-blue-600 border border-blue-400"></span>
+                  Console
+                </button>
+              </div>
+            </div>
+
+            <!-- Connectivity / Platform Bundle Selector -->
+            <div class="space-y-2.5">
+              <div class="flex justify-between text-sm">
+                <span class="font-semibold text-gray-200">Edition / Connectivity</span>
+                <span id="selected-edition-label" class="text-gray-400">3.5mm Analog + PC Splitter</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" data-edition="3.5mm Analog + PC Splitter" data-price="49.99" class="edition-btn border-2 border-razer-green bg-razer-card text-left rounded-xl p-3 transition">
+                  <div class="text-sm font-bold text-white">Standard 3.5mm</div>
+                  <div class="text-xs text-gray-400 mt-0.5">PC, Mac, PS5, Xbox, Switch — $49.99</div>
+                </button>
+                <button type="button" data-edition="USB 7.1 Digital Edition" data-price="59.99" class="edition-btn border border-razer-border bg-razer-surface hover:border-gray-500 text-left rounded-xl p-3 transition">
+                  <div class="text-sm font-bold text-white">USB 7.1 Digital</div>
+                  <div class="text-xs text-gray-400 mt-0.5">Built-in Green Earcup Glow — $59.99</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quantity & Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <div class="inline-flex items-center justify-between bg-razer-card border border-razer-border rounded-xl px-3 py-2 sm:w-36">
+                <button type="button" id="qty-minus" class="w-8 h-8 rounded-lg hover:bg-razer-border text-lg font-bold text-gray-300 transition">−</button>
+                <span id="qty-value" class="font-bold text-white">1</span>
+                <button type="button" id="qty-plus" class="w-8 h-8 rounded-lg hover:bg-razer-border text-lg font-bold text-gray-300 transition">+</button>
+              </div>
+
+              <button type="button" id="add-to-cart-btn" class="flex-1 bg-razer-green hover:bg-razer-greenHover text-black font-extrabold py-3.5 px-6 rounded-xl transition shadow-lg shadow-razer-green/20 active:scale-[0.99]">
+                Add to Cart
+              </button>
+
+              <button type="button" id="buy-now-btn" class="sm:w-auto bg-white hover:bg-gray-200 text-black font-extrabold py-3.5 px-6 rounded-xl transition active:scale-[0.99]">
+                Buy Now
+              </button>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="grid grid-cols-3 gap-2 pt-2 text-xs text-gray-400">
+              <div class="flex items-center gap-1.5">
+                <span class="text-razer-green">✓</span> Free Express Shipping
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-razer-green">✓</span> 2-Year Razer Warranty
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-razer-green">✓</span> 30-Day Returns
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: DETAILS & SPECIFICATIONS ACCORDION                         -->
+    <!-- ===================================================================== -->
+    <section id="details" class="scroll-mt-20 py-16 lg:py-24 bg-razer-surface border-y border-razer-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-razer-green">02 / Details</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Engineered for Marathon Sessions</h2>
+          <p class="text-gray-400 mt-3">
+            Built to feel nearly weightless on your head while delivering pinpoint positional audio so you hear every footstep before your opponents do.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-10">
+          <!-- Highlights Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-razer-card border border-razer-border rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-white">Clear &amp; Accurate 7.1 Sound</h3>
+              <p class="text-sm text-gray-400 mt-2">
+                Equipped with 7.1 surround sound software on Windows 10/11 64-bit, giving you accurate positional audio across competitive FPS and open-world games.
+              </p>
+            </div>
+            <div class="bg-razer-card border border-razer-border rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-white">Ultra-Light 250g Ergonomics</h3>
+              <p class="text-sm text-gray-400 mt-2">
+                Plush memory foam cushions with built-in eyewear channels prevent glasses pressure, paired with soft headband padding for zero clamping fatigue.
+              </p>
+            </div>
+            <div class="bg-razer-card border border-razer-border rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-white">Bendable Cardioid Mic</h3>
+              <p class="text-sm text-gray-400 mt-2">
+                The flexible cardioid pickup pattern records sound from a tight area around your mouth while suppressing keyboard clatter and background noise.
+              </p>
+            </div>
+            <div class="bg-razer-card border border-razer-border rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-white">On-Headset Controls</h3>
+              <p class="text-sm text-gray-400 mt-2">
+                Quick-access microphone mute button and volume slider sit directly beneath the left earcup for instant mid-game adjustments.
+              </p>
+            </div>
+          </div>
+
+          <!-- Specifications Accordion -->
+          <div class="lg:col-span-5 space-y-3">
+            <!-- Accordion Item 1 -->
+            <div class="bg-razer-card border border-razer-border rounded-2xl overflow-hidden">
+              <button type="button" class="accordion-btn w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-white">
+                <span>Audio &amp; Driver Specs</span>
+                <span class="accordion-icon text-razer-green text-xl transition-transform">+</span>
+              </button>
+              <div class="accordion-content max-h-0 opacity-0 overflow-hidden px-5 text-sm text-gray-400">
+                <ul class="pb-4 space-y-1.5 list-disc list-inside">
+                  <li>Drivers: Custom-tuned 40mm Neodymium</li>
+                  <li>Frequency Response: 12 Hz – 28 kHz</li>
+                  <li>Impedance: 32 Ω @ 1 kHz</li>
+                  <li>Sensitivity: 109 dB (1 kHz)</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Accordion Item 2 -->
+            <div class="bg-razer-card border border-razer-border rounded-2xl overflow-hidden">
+              <button type="button" class="accordion-btn w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-white">
+                <span>Build, Weight &amp; Compatibility</span>
+                <span class="accordion-icon text-razer-green text-xl transition-transform">+</span>
+              </button>
+              <div class="accordion-content max-h-0 opacity-0 overflow-hidden px-5 text-sm text-gray-400">
+                <ul class="pb-4 space-y-1.5 list-disc list-inside">
+                  <li>Weight: 250g / 0.55 lbs</li>
+                  <li>Connection: Analog 3.5mm (1.3m cable)</li>
+                  <li>Platforms: PC, Mac, PS5, PS4, Xbox, Nintendo Switch, Mobile</li>
+                  <li>Ear Cushions: Oval leatherette with memory foam</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Accordion Item 3 -->
+            <div class="bg-razer-card border border-razer-border rounded-2xl overflow-hidden">
+              <button type="button" class="accordion-btn w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-white">
+                <span>Shipping, Box Contents &amp; Returns</span>
+                <span class="accordion-icon text-razer-green text-xl transition-transform">+</span>
+              </button>
+              <div class="accordion-content max-h-0 opacity-0 overflow-hidden px-5 text-sm text-gray-400">
+                <ul class="pb-4 space-y-1.5 list-disc list-inside">
+                  <li>In the box: Razer Kraken X, 3.5mm splitter cable, 7.1 activation code</li>
+                  <li>Ships within 24 hours with tracking</li>
+                  <li>30-day hassle-free returns &amp; 2-year warranty</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3 & 4: PROS AND CONS (Honest Workshop Breakdown)              -->
+    <!-- ===================================================================== -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- SECTION 3: PROS -->
+        <div id="pros" class="scroll-mt-24 bg-razer-card border border-razer-green/30 rounded-3xl p-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-razer-green">03 / Pros</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Why We Recommend It</h2>
+          <ul class="mt-6 space-y-4 text-sm sm:text-base text-gray-300">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-razer-green/20 text-razer-green flex items-center justify-center font-bold shrink-0">✓</span>
+              <span><strong class="text-white">Incredibly lightweight (250g):</strong> You can wear it for 6+ hours of gaming or calls without neck strain.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-razer-green/20 text-razer-green flex items-center justify-center font-bold shrink-0">✓</span>
+              <span><strong class="text-white">Unbeatable value under $50:</strong> Delivers punchy 40mm drivers and 7.1 surround sound at a budget-friendly price.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-razer-green/20 text-razer-green flex items-center justify-center font-bold shrink-0">✓</span>
+              <span><strong class="text-white">Universal 3.5mm plug-and-play:</strong> Works instantly on PC, PlayStation, Xbox, Switch, and phones.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-razer-green/20 text-razer-green flex items-center justify-center font-bold shrink-0">✓</span>
+              <span><strong class="text-white">Clear voice comms:</strong> Bendable cardioid mic stays where you position it and keeps Discord calls crisp.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- SECTION 4: CONS -->
+        <div id="cons" class="scroll-mt-24 bg-razer-card border border-red-500/25 rounded-3xl p-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-red-400">04 / Cons</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Things to Keep in Mind</h2>
+          <ul class="mt-6 space-y-4 text-sm sm:text-base text-gray-300">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center font-bold shrink-0">!</span>
+              <span><strong class="text-white">All-plastic construction:</strong> Keeps the weight down to 250g, but means it feels less heavy-duty than metal-frame headsets.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center font-bold shrink-0">!</span>
+              <span><strong class="text-white">Non-detachable microphone:</strong> The boom mic bends out of the way, though it cannot be removed for commuting.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center font-bold shrink-0">!</span>
+              <span><strong class="text-white">7.1 Surround is Windows-only:</strong> Console players get rich stereo sound, while virtual 7.1 requires the Windows app.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: CUSTOMER REVIEWS                                           -->
+    <!-- ===================================================================== -->
+    <section id="review" class="scroll-mt-20 py-16 lg:py-24 bg-razer-surface border-y border-razer-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-razer-green">05 / Review</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Trusted by Gamers Worldwide</h2>
+          </div>
+          <div class="bg-razer-card border border-razer-border rounded-2xl px-5 py-3 flex items-center gap-3">
+            <span class="text-3xl font-extrabold text-white">4.7</span>
+            <div>
+              <div class="text-yellow-400 text-sm">★★★★★</div>
+              <div class="text-xs text-gray-400">Based on 1,284 verified buyers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+          <article class="bg-razer-card border border-razer-border rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-yellow-400 text-sm mb-3">★★★★★</div>
+              <h3 class="font-bold text-white">Featherlight &amp; Glasses-Friendly</h3>
+              <p class="text-sm text-gray-400 mt-2">
+                "I wear thick-framed glasses and almost every headset hurts after an hour. The Kraken X is so light I genuinely forget I'm wearing it."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-razer-border flex items-center justify-between text-xs text-gray-400">
+              <span class="font-semibold text-white">Alex T.</span>
+              <span class="text-razer-green">Verified Buyer</span>
+            </div>
+          </article>
+
+          <article class="bg-razer-card border border-razer-border rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-yellow-400 text-sm mb-3">★★★★★</div>
+              <h3 class="font-bold text-white">Best Budget Valorant Headset</h3>
+              <p class="text-sm text-gray-400 mt-2">
+                "Activated the 7.1 surround sound on Windows in 2 minutes. Footsteps are super directional and my teammates say the mic sounds clean."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-razer-border flex items-center justify-between text-xs text-gray-400">
+              <span class="font-semibold text-white">Nadia K.</span>
+              <span class="text-razer-green">Verified Buyer</span>
+            </div>
+          </article>
+
+          <article class="bg-razer-card border border-razer-border rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-yellow-400 text-sm mb-3">★★★★☆</div>
+              <h3 class="font-bold text-white">Great Everyday Value</h3>
+              <p class="text-sm text-gray-400 mt-2">
+                "Plastic build feels light, which is a huge plus for comfort. Sound quality punches way above its $49 price tag."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-razer-border flex items-center justify-between text-xs text-gray-400">
+              <span class="font-semibold text-white">Marcus L.</span>
+              <span class="text-razer-green">Verified Buyer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: HOW TO BUY                                                 -->
+    <!-- ===================================================================== -->
+    <section id="buy" class="scroll-mt-20 py-16 lg:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-razer-card via-razer-surface to-black border border-razer-green/35 rounded-3xl p-8 sm:p-12 text-center razer-glow">
+          <span class="text-xs font-bold uppercase tracking-widest text-razer-green">06 / How to Buy</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Ready to Upgrade Your Audio?</h2>
+          <p class="text-gray-400 mt-3 max-w-xl mx-auto">
+            Order directly through our instant cart checkout, or reach out via WhatsApp / Direct Payment link for bulk or local pickup orders.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+            <button type="button" id="cta-buy-now" class="bg-razer-green hover:bg-razer-greenHover text-black font-extrabold px-8 py-3.5 rounded-xl transition shadow-lg shadow-razer-green/20">
+              Order Now — $49.99
+            </button>
+            <a href="#contact" class="bg-razer-card hover:bg-razer-border border border-razer-border text-white font-semibold px-7 py-3.5 rounded-xl transition">
+              Ask a Question First
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 7: CONTACT (Always Last)                                      -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="scroll-mt-20 py-16 lg:py-24 bg-razer-surface border-t border-razer-border">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-razer-green">07 / Contact</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Get in Touch</h2>
+          <p class="text-gray-400 mt-2">Have questions about compatibility, shipping, or bulk pricing? Drop us a message.</p>
+        </div>
+
+        <form id="contact-form" class="mt-8 bg-razer-card border border-razer-border rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold text-gray-300 mb-1.5">Your Name</label>
+              <input id="contact-name" type="text" required placeholder="Jane Doe" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none transition" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-semibold text-gray-300 mb-1.5">Email Address</label>
+              <input id="contact-email" type="email" required placeholder="jane@example.com" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none transition" />
+            </div>
+          </div>
+          <div>
+            <label for="contact-msg" class="block text-xs font-semibold text-gray-300 mb-1.5">Message</label>
+            <textarea id="contact-msg" rows="4" required placeholder="Hi! Does this work with PS5 out of the box?" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none transition"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-razer-green hover:bg-razer-greenHover text-black font-extrabold py-3.5 rounded-xl transition">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-razer-dark border-t border-razer-border py-8 text-center text-xs text-gray-500">
+    <p>© 2026 Razer Kraken X Showcase Store. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT SHOPPING CART DRAWER                                        -->
+  <!-- ===================================================================== -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-razer-surface border-l border-razer-border z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-razer-border flex items-center justify-between">
+      <h3 class="text-lg font-extrabold text-white">Your Cart</h3>
+      <button id="close-cart-btn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-razer-card transition">✕</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Cart items injected by JS -->
+    </div>
+
+    <div class="p-5 border-t border-razer-border bg-razer-card space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-gray-400">Subtotal</span>
+        <span id="cart-subtotal" class="text-xl font-extrabold text-white">$0.00</span>
+      </div>
+      <button id="checkout-btn" class="w-full bg-razer-green hover:bg-razer-greenHover text-black font-extrabold py-3.5 rounded-xl transition disabled:opacity-40 disabled:cursor-not-allowed">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CHECKOUT MODAL                                                        -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-razer-surface border border-razer-border rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+      <button id="close-checkout-btn" class="absolute top-5 right-5 text-gray-400 hover:text-white">✕</button>
+      <h3 class="text-2xl font-extrabold text-white">Express Checkout</h3>
+      <p class="text-xs text-gray-400 mt-1">Demo checkout flow — replace with your Stripe, PayPal, or WhatsApp link anytime.</p>
+
+      <form id="checkout-form" class="mt-5 space-y-3.5">
+        <input type="text" required placeholder="Full Name" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none" />
+        <input type="email" required placeholder="Email for Order Receipt" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none" />
+        <input type="text" required placeholder="Shipping Address" class="w-full bg-razer-dark border border-razer-border focus:border-razer-green rounded-xl px-4 py-3 text-sm text-white outline-none" />
+        <div class="flex items-center justify-between bg-razer-card border border-razer-border rounded-xl px-4 py-3 text-sm">
+          <span class="text-gray-400">Total Due</span>
+          <span id="checkout-total" class="font-extrabold text-razer-green">$0.00</span>
+        </div>
+        <button type="submit" class="w-full bg-razer-green hover:bg-razer-greenHover text-black font-extrabold py-3.5 rounded-xl transition">
+          Confirm Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION (Replaces browser alert())                         -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-razer-card border border-razer-green text-white text-sm font-medium px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-2.5">
+    <span class="text-razer-green font-bold">✓</span>
+    <span id="toast-msg">Added to cart!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE & PRODUCT CONFIGURATION (Easy to customize!)
+    // =========================================================================
+    const state = {
+      title: 'Razer Kraken X',
+      color: 'Classic Black',
+      edition: '3.5mm Analog + PC Splitter',
+      price: 49.99,
+      qty: 1,
+      cart: []
+    };
+
+    // Fallback handler if local image file is not yet in the same folder
+    function handleImageFallback(imgEl) {
+      imgEl.classList.add('hidden');
+      document.getElementById('svg-fallback').classList.remove('hidden');
+    }
+
+    // Toast helper (replaces alert())
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 2. SELLER BAR & LOCAL IMAGE PREVIEW
+    // =========================================================================
+    document.getElementById('close-seller-bar').addEventListener('click', () => {
+      document.getElementById('seller-bar').classList.add('hidden');
+    });
+
+    document.getElementById('local-image-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.getElementById('main-product-img');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('svg-fallback').classList.add('hidden');
+        showToast('Local image preview loaded!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================================================
+    // 3. MOBILE NAVIGATION
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // =========================================================================
+    // 4. PRODUCT OPTIONS (Color, Edition, Quantity)
+    // =========================================================================
+    document.querySelectorAll('.color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.color-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-razer-green', 'bg-razer-card', 'text-white');
+          b.classList.add('border', 'border-razer-border', 'bg-razer-surface', 'text-gray-300');
+        });
+        btn.classList.remove('border', 'border-razer-border', 'bg-razer-surface', 'text-gray-300');
+        btn.classList.add('border-2', 'border-razer-green', 'bg-razer-card', 'text-white');
+        state.color = btn.dataset.color;
+        document.getElementById('selected-color-label').textContent = state.color;
+      });
+    });
+
+    document.querySelectorAll('.edition-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.edition-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-razer-green', 'bg-razer-card');
+          b.classList.add('border', 'border-razer-border', 'bg-razer-surface');
+        });
+        btn.classList.remove('border', 'border-razer-border', 'bg-razer-surface');
+        btn.classList.add('border-2', 'border-razer-green', 'bg-razer-card');
+        state.edition = btn.dataset.edition;
+        state.price = parseFloat(btn.dataset.price);
+        document.getElementById('selected-edition-label').textContent = state.edition;
+        document.getElementById('product-price').textContent = `$${state.price.toFixed(2)}`;
+        document.getElementById('cta-buy-now').textContent = `Order Now — $${state.price.toFixed(2)}`;
+      });
+    });
+
+    document.getElementById('qty-minus').addEventListener('click', () => {
+      if (state.qty > 1) {
+        state.qty--;
+        document.getElementById('qty-value').textContent = state.qty;
+      }
+    });
+
+    document.getElementById('qty-plus').addEventListener('click', () => {
+      state.qty++;
+      document.getElementById('qty-value').textContent = state.qty;
+    });
+
+    // =========================================================================
+    // 5. SHOPPING CART & CHECKOUT MODAL
+    // =========================================================================
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+
+    function openCart() {
+      cartOverlay.classList.remove('hidden');
+      setTimeout(() => cartOverlay.classList.remove('opacity-0'), 10);
+      cartDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      cartOverlay.classList.add('opacity-0');
+      cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => cartOverlay.classList.add('hidden'), 250);
+    }
+
+    function addToCart(openDrawerAfter = true) {
+      const key = `${state.color}-${state.edition}`;
+      const existing = state.cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += state.qty;
+      } else {
+        state.cart.push({
+          key,
+          title: state.title,
+          color: state.color,
+          edition: state.edition,
+          price: state.price,
+          qty: state.qty
+        });
+      }
+      renderCart();
+      showToast(`Added ${state.qty} × ${state.title} to cart!`);
+      if (openDrawerAfter) openCart();
+    }
+
+    function updateCartQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const badge = document.getElementById('cart-badge');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      badge.textContent = totalItems;
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('checkout-total').textContent = `$${subtotal.toFixed(2)}`;
+      checkoutBtn.disabled = state.cart.length === 0;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="text-center text-gray-500 py-12 text-sm">Your cart is empty.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="bg-razer-card border border-razer-border rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-white text-sm">${item.title}</div>
+            <div class="text-xs text-gray-400 mt-0.5">${item.color} • ${item.edition}</div>
+            <div class="text-razer-green font-bold text-sm mt-1">$${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+          <div class="flex items-center gap-2 bg-razer-dark border border-razer-border rounded-xl px-2 py-1">
+            <button onclick="updateCartQty(${idx}, -1)" class="px-1.5 text-gray-300 hover:text-white font-bold">−</button>
+            <span class="text-xs font-bold text-white">${item.qty}</span>
+            <button onclick="updateCartQty(${idx}, 1)" class="px-1.5 text-gray-300 hover:text-white font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    document.getElementById('add-to-cart-btn').addEventListener('click', () => addToCart(true));
+    document.getElementById('buy-now-btn').addEventListener('click', () => {
+      addToCart(false);
+      openCheckoutModal();
+    });
+    document.getElementById('cta-buy-now').addEventListener('click', () => {
+      addToCart(false);
+      openCheckoutModal();
+    });
+
+    // Checkout Modal
+    const checkoutModal = document.getElementById('checkout-modal');
+    function openCheckoutModal() {
+      closeCart();
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    }
+    function closeCheckoutModal() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+
+    document.getElementById('checkout-btn').addEventListener('click', openCheckoutModal);
+    document.getElementById('close-checkout-btn').addEventListener('click', closeCheckoutModal);
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.cart = [];
+      renderCart();
+      closeCheckoutModal();
+      e.target.reset();
+      showToast('Order confirmed! Check your email for receipt.');
+    });
+
+    // =========================================================================
+    // 6. SPECIFICATIONS ACCORDION & CONTACT FORM
+    // =========================================================================
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('.accordion-icon');
+        const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+        if (isOpen) {
+          content.style.maxHeight = '0px';
+          content.classList.add('opacity-0');
+          icon.textContent = '+';
+        } else {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          content.classList.remove('opacity-0');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message sent! We will reply shortly.');
+    });
+
+    // Initial render
+    renderCart();
+  </script>
+</body>
+</html>
